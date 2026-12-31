@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#113C2E" />
+  <title>Happy New Year 2027 — For Someone Special</title>
+  <meta name="description" content="Tap to unwrap a quiet New Year 2027 wish made just for someone special." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Happy New Year 2027 — For Someone Special" />
+  <meta property="og:description" content="Pull the lantern to unwrap a quiet New Year 2027 wish made just for you." />
+  <meta property="og:url" content="https://edmi4a-commits.github.io/new-year-for-you/" />
+  <meta property="og:image" content="https://edmi4a-commits.github.io/new-year-for-you/assets/hero.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Noto+Serif+Devanagari:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="locked">
+  <div class="app-shell">
+    <div class="paper-texture" aria-hidden="true"></div>
+    <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+    <!-- Floating Layered-Glass Audio Toggle (Single Icon Family) -->
+    <button id="audio-btn" class="audio-btn" type="button" aria-label="Toggle ambient music" aria-pressed="false">
+      <svg id="icon-audio-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+      <svg id="icon-audio-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" hidden>
+        <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+    </button>
+
+    <!-- =====================================================
+         STAGE 1: INTERACTIVE CORSET-RIBBON & LANTERN COVER
+         ===================================================== -->
+    <section id="cover-stage" class="cover-stage" aria-label="New Year Card Cover">
+      <div class="cover-skyline-hint" aria-hidden="true"></div>
+      <img class="cover-garland" src="./assets/garland.jpg" alt="" aria-hidden="true" />
+
+      <header class="cover-header">
+        <p id="cover-eyebrow" class="eyebrow">FOR SOMEONE SPECIAL</p>
+        <h1 class="cover-title">Happy New Year</h1>
+        <div class="cover-year">2027</div>
+        <p class="cover-date">1 January 2027</p>
+      </header>
+
+      <div id="corset-stage" class="corset-stage">
+        <div id="center-seam" class="center-seam" aria-hidden="true"></div>
+
+        <!-- Dynamic SVG Eyelets + Emerald Satin Lacing + Untying Bow -->
+        <svg id="corset-svg" class="corset-svg" viewBox="0 0 280 320" aria-hidden="true">
+          <defs>
+            <radialGradient id="gold-grommet" cx="38%" cy="32%" r="65%">
+              <stop offset="0%" stop-color="#FFF2C2" />
+              <stop offset="35%" stop-color="#D9B25F" />
+              <stop offset="75%" stop-color="#9A7026" />
+              <stop offset="100%" stop-color="#5C4012" />
+            </radialGradient>
+
+            <linearGradient id="ribbon-a" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#072218" />
+              <stop offset="35%" stop-color="#176B4E" />
+              <stop offset="52%" stop-color="#35A67C" />
+              <stop offset="75%" stop-color="#0F4A36" />
+              <stop offset="100%" stop-color="#051811" />
+            </linearGradient>
+
+            <linearGradient id="ribbon-b" x1="100%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#051811" />
+              <stop offset="30%" stop-color="#125840" />
+              <stop offset="52%" stop-color="#2D966E" />
+              <stop offset="78%" stop-color="#0B3B2B" />
+              <stop offset="100%" stop-color="#04130D" />
+            </linearGradient>
+
+            <filter id="ribbon-shadow" x="-25%" y="-25%" width="150%" height="150%">
+              <feDropShadow dx="0" dy="4" stdDeviation="3.5" flood-color="#061D15" flood-opacity="0.32" />
+            </filter>
+          </defs>
+
+          <!-- 6 Metallic Gold Eyelets -->
+          <g id="eyelets-group">
+            <!-- Row 1 -->
+            <circle cx="82" cy="28" r="15" fill="url(#gold-grommet)" filter="url(#ribbon-shadow)" />
+            <circle cx="82" cy="28" r="7.5" fill="#181F1C" />
+            <circle cx="198" cy="28" r="15" fill="url(#gold-grommet)" filter="url(#ribbon-shadow)" />
+            <circle cx="198" cy="28" r="7.5" fill="#181F1C" />
+            <!-- Row 2 -->
+            <circle cx="82" cy="96" r="15" fill="url(#gold-grommet)" filter="url(#ribbon-shadow)" />
+            <circle cx="82" cy="96" r="7.5" fill="#181F1C" />
+            <circle cx="198" cy="96" r="15" fill="url(#gold-grommet)" filter="url(#ribbon-shadow)" />
+            <circle cx="198" cy="96" r="7.5" fill="#181F1C" />
+            <!-- Row 3 -->
+            <circle cx="82" cy="164" r="15" fill="url(#gold-grommet)" filter="url(#ribbon-shadow)" />
+            <circle cx="82" cy="164" r="7.5" fill="#181F1C" />
+            <circle cx="198" cy="164" r="15" fill="url(#gold-grommet)" filter="url(#ribbon-shadow)" />
+            <circle cx="198" cy="164" r="7.5" fill="#181F1C" />
+          </g>
+
+          <!-- Crisscross Ribbon Strands (progressive unlacing) -->
+          <g id="lacing-group" filter="url(#ribbon-shadow)">
+            <!-- Row 1 -> 2 X -->
+            <path id="lace-1a" d="M 82 28 Q 140 62 198 96" stroke="url(#ribbon-a)" stroke-width="14" stroke-linecap="round" fill="none" />
+            <path id="lace-1b" d="M 198 28 Q 140 62 82 96" stroke="url(#ribbon-b)" stroke-width="14" stroke-linecap="round" fill="none" />
+            <!-- Row 2 -> 3 X -->
+            <path id="lace-2a" d="M 82 96 Q 140 130 198 164" stroke="url(#ribbon-a)" stroke-width="14" stroke-linecap="round" fill="none" />
+            <path id="lace-2b" d="M 198 96 Q 140 130 82 164" stroke="url(#ribbon-b)" stroke-width="14" stroke-linecap="round" fill="none" />
+            <!-- Row 3 -> Knot -->
+            <path id="lace-3a" d="M 82 164 Q 112 184 140 198" stroke="url(#ribbon-a)" stroke-width="14" stroke-linecap="round" fill="none" />
+            <path id="lace-3b" d="M 198 164 Q 168 184 140 198" stroke="url(#ribbon-b)" stroke-width="14" stroke-linecap="round" fill="none" />
+          </g>
+
+          <!-- Dynamic Dangling Tails (appear when bow unties and lantern pulls) -->
+          <g id="tails-group" filter="url(#ribbon-shadow)">
+            <path id="tail-left" d="M 134 198 Q 124 218 134 228" stroke="url(#ribbon-a)" stroke-width="12" stroke-linecap="round" fill="none" opacity="0" />
+            <path id="tail-right" d="M 146 198 Q 156 218 146 228" stroke="url(#ribbon-b)" stroke-width="12" stroke-linecap="round" fill="none" opacity="0" />
+          </g>
+
+          <!-- Emerald Satin Bow -->
+          <g id="ribbon-bow" transform="translate(140, 198)" filter="url(#ribbon-shadow)">
+            <!-- Hanging ribbon tails -->
+            <path d="M -8 6 L -48 68 L -34 62 L -28 74 L 0 12 Z" fill="url(#ribbon-a)" />
+            <path d="M 8 6 L 48 68 L 34 62 L 28 74 L 0 12 Z" fill="url(#ribbon-b)" />
+            <!-- Left & Right Loops -->
+            <path d="M -4 -4 C -48 -30 -70 -6 -58 14 C -46 30 -16 14 -4 6 Z" fill="url(#ribbon-a)" />
+            <path d="M 4 -4 C 48 -30 70 -6 58 14 C 46 30 16 14 4 6 Z" fill="url(#ribbon-b)" />
+            <!-- Inner fold highlights -->
+            <path d="M -10 0 C -36 -12 -46 2 -38 10" stroke="#47B88D" stroke-opacity="0.45" stroke-width="2.5" fill="none" />
+            <path d="M 10 0 C 36 -12 46 2 38 10" stroke="#47B88D" stroke-opacity="0.45" stroke-width="2.5" fill="none" />
+            <!-- Center Satin Knot -->
+            <rect x="-11" y="-10" width="22" height="20" rx="7" fill="url(#ribbon-a)" stroke="#30966F" stroke-width="0.8" />
+          </g>
+        </svg>
+
+        <!-- Draggable 3D Gold Moroccan Lantern Charm -->
+        <div id="lantern-handle" class="lantern-handle" role="button" tabindex="0" aria-label="Pull lantern down to unwrap">
+          <div class="lantern-glow" aria-hidden="true"></div>
+          <svg class="lantern-svg" viewBox="0 0 80 112" aria-hidden="true">
+            <defs>
+              <linearGradient id="gold-body" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#8A611E" />
+                <stop offset="30%" stop-color="#E7C97B" />
+                <stop offset="55%" stop-color="#FFF2BE" />
+                <stop offset="80%" stop-color="#C89B42" />
+                <stop offset="100%" stop-color="#765115" />
+              </linearGradient>
+              <radialGradient id="candle-glow" cx="50%" cy="55%" r="55%">
+                <stop offset="0%" stop-color="#FFFDF0" />
+                <stop offset="45%" stop-color="#FFE69A" />
+                <stop offset="100%" stop-color="#E4B859" stop-opacity="0.35" />
+              </radialGradient>
+            </defs>
+            <!-- Top clasp ring -->
+            <circle cx="40" cy="8" r="5.5" fill="none" stroke="url(#gold-body)" stroke-width="3" />
+            <circle cx="40" cy="17" r="3" fill="url(#gold-body)" />
+            <!-- Dome crown -->
+            <path d="M 40 18 C 30 22 22 30 18 38 L 62 38 C 58 30 50 22 40 18 Z" fill="url(#gold-body)" />
+            <rect x="15" y="38" width="50" height="5" rx="2" fill="url(#gold-body)" />
+            <!-- Glowing lantern glass body -->
+            <polygon points="19,43 61,43 56,88 24,88" fill="url(#candle-glow)" stroke="url(#gold-body)" stroke-width="3" />
+            <!-- Ornate Moroccan frame mullions -->
+            <path d="M 32 43 L 30 88 M 48 43 L 50 88" stroke="url(#gold-body)" stroke-width="2.4" />
+            <path d="M 27 52 Q 40 44 53 52" fill="none" stroke="url(#gold-body)" stroke-width="2.2" />
+            <!-- Inner warm candle flame -->
+            <ellipse cx="40" cy="69" rx="5" ry="9" fill="#FFF7D1" opacity="0.95" />
+            <path d="M 40 58 C 43 63 43 68 40 70 C 37 68 37 63 40 58 Z" fill="#FFBE3D" />
+            <!-- Base & finial -->
+            <rect x="21" y="88" width="38" height="5" rx="2" fill="url(#gold-body)" />
+            <path d="M 25 93 L 55 93 L 40 106 Z" fill="url(#gold-body)" />
+            <circle cx="40" cy="108" r="2.5" fill="url(#gold-body)" />
+          </svg>
+        </div>
+      </div>
+
+      <footer class="cover-footer">
+        <div class="pull-hint">
+          <span>Pull the lantern to unwrap</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <polyline points="19 12 12 19 5 12"></polyline>
+          </svg>
+        </div>
+        <button id="tap-unwrap-btn" class="tap-fallback" type="button">Tap to Open</button>
+      </footer>
+    </section>
+
+    <!-- =====================================================
+         STAGE 2: VELVET CURTAINS OVERLAY
+         ===================================================== -->
+    <div id="curtain-overlay" class="curtain-overlay" aria-hidden="true">
+      <div class="curtain-half curtain-left">
+        <img src="./assets/curtain.jpg" alt="" />
+      </div>
+      <div class="curtain-half curtain-right">
+        <img src="./assets/curtain.jpg" alt="" />
+      </div>
+    </div>
+
+    <!-- =====================================================
+         STAGE 3: HERO SCENE & SCROLLABLE EDITORIAL STORY
+         ===================================================== -->
+    <main id="main-content" class="main-content">
+      <!-- Hero Celebration View -->
+      <section id="hero-section" class="hero-section">
+        <img class="hero-bg" src="./assets/hero.jpg" alt="Lantern-lit terrace welcoming 2027" />
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="hero-curtain-edge left" aria-hidden="true"></div>
+        <div class="hero-curtain-edge right" aria-hidden="true"></div>
+
+        <header class="hero-header">
+          <p id="hero-eyebrow" class="eyebrow">WELCOME TO A NEW CHAPTER</p>
+          <h2 class="hero-title">Happy New Year</h2>
+          <div class="hero-year">2027</div>
+          <p class="hero-sub">A silent prayer for your endless smile</p>
+        </header>
+
+        <button id="continue-btn" class="continue-pill" type="button">
+          <span>Continue</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+      </section>
+
+      <!-- Section 1: First Shayari & Vignette -->
+      <section id="story-start" class="section-band">
+        <img class="garland-divider reveal" src="./assets/garland.jpg" alt="" aria-hidden="true" />
+        <div class="quote-block reveal">
+          <p class="eyebrow">TIMELESS PRESENCE</p>
+          <h3 class="section-heading">Always Irreplaceable</h3>
+          <p class="shayari-hi">
+            साल बदलते हैं, वक़्त की रफ़्तार बदलती है,<br />
+            कुछ ख़ास लोग होते हैं जिनकी अहमियत कभी नहीं बदलती।
+          </p>
+          <p class="shayari-en">
+            “Calendars turn and seasons fade, yet a rare presence like yours stays written in every silent prayer.”
+          </p>
+        </div>
+        <img class="vignette-art reveal" src="./assets/vignette.jpg" alt="Glowing lanterns and white roses" />
+      </section>
+
+      <!-- Section 2: Dedicated Recipient Banner & Unspoken Bond -->
+      <section class="section-band">
+        <div class="quote-block reveal">
+          <div id="recipient-badge" class="gold-ribbon-tag">For Someone Truly Special</div>
+          <p id="recipient-name-display" class="recipient-name" hidden></p>
+          <p class="shayari-hi">
+            नाम लेना ज़रूरी नहीं होता हर दुआ में,<br />
+            कुछ रिश्ते ख़ामोशी से भी रूह तक पहुँच जाते हैं।
+          </p>
+          <p class="shayari-en">
+            “Some names never need to be spoken out loud — the heart recognizes who this wish belongs to.”
+          </p>
+        </div>
+        <img class="garland-divider flip reveal" src="./assets/garland.jpg" alt="" aria-hidden="true" />
+      </section>
+
+      <!-- Section 3: Three Quiet Prayers for 2027 (Clean Rows, Zero Nested Cards) -->
+      <section class="section-band">
+        <div class="wishes-header reveal">
+          <p class="eyebrow">WISHES FOR 2027</p>
+          <h3 class="section-heading">Three Prayers Ahead</h3>
+        </div>
+
+        <div class="wish-list">
+          <article class="wish-row reveal">
+            <span class="wish-num">01</span>
+            <div>
+              <h4 class="wish-copy-title">Sukoon · Peace</h4>
+              <p class="wish-copy-desc">
+                हर सुबह आपके हिस्से में गहरा सुकून, हल्की मुस्कान और बेफ़िक्र खुशियाँ आएँ।
+              </p>
+            </div>
+          </article>
+
+          <article class="wish-row reveal">
+            <span class="wish-num">02</span>
+            <div>
+              <h4 class="wish-copy-title">Noor · Light</h4>
+              <p class="wish-copy-desc">
+                आपकी हर दुआ, हर ख़्वाब और हर अनकही ख़्वाहिश इस साल हक़ीक़त में बदले।
+              </p>
+            </div>
+          </article>
+
+          <article class="wish-row reveal">
+            <span class="wish-num">03</span>
+            <div>
+              <h4 class="wish-copy-title">Ehsaas · Warmth</h4>
+              <p class="wish-copy-desc">
+                वक़्त चाहे जैसा भी हो, मेरी दुआओं और ख़यालों में आपकी जगह हमेशा सबसे ख़ास रहेगी।
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 4: Live Real-Time Countdown + Celebration Actions -->
+      <section class="section-band countdown-section">
+        <div class="reveal">
+          <p id="cd-eyebrow" class="eyebrow">COUNTING DOWN TO 2027</p>
+          <h3 id="cd-heading" class="section-heading">Save the Moment</h3>
+          <p class="countdown-sub">FRIDAY · 1 JANUARY 2027 · MIDNIGHT</p>
+
+          <div class="countdown-glass" aria-live="polite">
+            <div class="cd-cell">
+              <span id="cd-days" class="cd-num">00</span>
+              <span class="cd-lbl">Days</span>
+            </div>
+            <div class="cd-cell">
+              <span id="cd-hours" class="cd-num">00</span>
+              <span class="cd-lbl">Hours</span>
+            </div>
+            <div class="cd-cell">
+              <span id="cd-mins" class="cd-num">00</span>
+              <span class="cd-lbl">Mins</span>
+            </div>
+            <div class="cd-cell">
+              <span id="cd-secs" class="cd-num">00</span>
+              <span class="cd-lbl">Secs</span>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button id="share-btn" class="btn-primary" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="18" cy="5" r="3"></circle>
+                <circle cx="6" cy="12" r="3"></circle>
+                <circle cx="18" cy="19" r="3"></circle>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+              </svg>
+              <span id="share-btn-label">Send Wishes</span>
+            </button>
+
+            <button id="calendar-btn" class="btn-secondary" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <span id="calendar-btn-label">Save Reminder</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Closing Note & Discreet Private Customizer -->
+      <section class="section-band closing-section">
+        <img class="garland-divider reveal" src="./assets/garland.jpg" alt="" aria-hidden="true" />
+        <div class="quote-block reveal">
+          <p class="eyebrow">WITH ALL MY HEART</p>
+          <h3 class="section-heading">With Warmth</h3>
+          <p class="shayari-hi">
+            नया साल मुबारक हो — हमेशा मुस्कुराते रहिए,<br />
+            आपकी मुस्कान ही इस साल की सबसे ख़ूबसूरत दुआ है।
+          </p>
+          <p id="closing-sign" class="closing-sign">Someone Who Cares</p>
+        </div>
+
+        <div class="private-customizer reveal">
+          <button id="toggle-customizer-btn" class="ghost-link" type="button">
+            Personalize Names Privately (Optional)
+          </button>
+          <div id="customizer-panel" class="customizer-panel">
+            <div>
+              <label class="field-label" for="input-to">Special Person Name (optional, stays private)</label>
+              <input id="input-to" class="text-input" type="text" maxlength="40" placeholder="Leave blank for Someone Special" />
+            </div>
+            <div>
+              <label class="field-label" for="input-from">Your Name / Signature (optional)</label>
+              <input id="input-from" class="text-input" type="text" maxlength="40" placeholder="Leave blank for Someone Who Cares" />
+            </div>
+            <button id="apply-personalize-btn" class="btn-primary" type="button">
+              <span id="apply-label">Apply &amp; Copy Private Link</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

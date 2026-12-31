@@ -1,0 +1,9 @@
+{
+  "name": "New Year 2027 — For Someone Special",
+  "short_name": "2027 Wishes",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#FAF8F3",
+  "theme_color": "#113C2E"
+}
