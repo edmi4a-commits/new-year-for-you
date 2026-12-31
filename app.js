@@ -3,7 +3,6 @@
 
   const body = document.body;
   const coverStage = document.getElementById('cover-stage');
-  const corsetStage = document.getElementById('corset-stage');
   const lanternHandle = document.getElementById('lantern-handle');
   const tapUnwrapBtn = document.getElementById('tap-unwrap-btn');
   const curtainOverlay = document.getElementById('curtain-overlay');
@@ -27,8 +26,10 @@
   const tailRight = document.getElementById('tail-right');
   const centerSeam = document.getElementById('center-seam');
 
+  let currentRecipient = 'Kajal';
+
   // =========================================================
-  // 1. SAFE TOAST & HTML ESCAPING
+  // 1. SAFE TOAST
   // =========================================================
   let toastTimer = null;
   function showToast(msg) {
@@ -39,7 +40,7 @@
   }
 
   // =========================================================
-  // 2. PRIVATE HASH / QUERY PERSONALIZATION (OPTIONAL)
+  // 2. PRIVATE HASH / QUERY PERSONALIZATION (DEFAULT: KAJAL)
   // =========================================================
   function decodePayload(str) {
     try {
@@ -60,26 +61,28 @@
 
   function applyNames(toName, fromName) {
     const coverEyebrow = document.getElementById('cover-eyebrow');
+    const coverDate = document.querySelector('.cover-date');
     const heroEyebrow = document.getElementById('hero-eyebrow');
     const recipientBadge = document.getElementById('recipient-badge');
     const recipientDisplay = document.getElementById('recipient-name-display');
     const closingSign = document.getElementById('closing-sign');
 
-    const cleanTo = (toName || '').trim().slice(0, 40);
+    const cleanTo = (toName || '').trim().slice(0, 40) || 'Kajal';
     const cleanFrom = (fromName || '').trim().slice(0, 40);
+    currentRecipient = cleanTo;
 
-    if (cleanTo) {
-      coverEyebrow.textContent = `FOR ${cleanTo.toUpperCase()}`;
-      heroEyebrow.textContent = `FOR ${cleanTo.toUpperCase()} · 2027`;
-      recipientBadge.textContent = 'Especially For You';
-      recipientDisplay.textContent = cleanTo;
-      recipientDisplay.hidden = false;
+    coverEyebrow.textContent = `ESPECIALLY FOR ${cleanTo.toUpperCase()}`;
+    heroEyebrow.textContent = `FOR YOU, ${cleanTo.toUpperCase()}`;
+    recipientBadge.textContent = 'Especially For You';
+
+    if (cleanTo.toLowerCase() === 'kajal') {
+      coverDate.textContent = '1 January 2027 · काजल के नाम';
+      recipientDisplay.textContent = 'Kajal · काजल';
     } else {
-      coverEyebrow.textContent = 'FOR SOMEONE SPECIAL';
-      heroEyebrow.textContent = 'WELCOME TO A NEW CHAPTER';
-      recipientBadge.textContent = 'For Someone Truly Special';
-      recipientDisplay.hidden = true;
+      coverDate.textContent = `1 January 2027 · For ${cleanTo}`;
+      recipientDisplay.textContent = cleanTo;
     }
+    recipientDisplay.hidden = false;
 
     closingSign.textContent = cleanFrom || 'Someone Who Cares';
   }
@@ -107,7 +110,6 @@
   let melodyTimer = null;
   let noteStep = 0;
 
-  // Gentle Cmaj9 -> Fmaj7 -> Am9 -> G6 arpeggio frequencies (Hz)
   const melody = [
     261.63, 329.63, 392.00, 493.88, 587.33, 493.88, 392.00, 329.63,
     174.61, 261.63, 329.63, 440.00, 523.25, 440.00, 329.63, 261.63,
@@ -289,15 +291,12 @@
     const clamped = Math.max(0, Math.min(1, p));
     const offsetPx = clamped * getMaxPull();
 
-    // Lantern moves down & gently tilts with drag
     lanternHandle.style.transform = `translate(-50%, ${offsetPx}px)`;
 
-    // Bow unties smoothly between 0 -> 0.30
     const bowFactor = Math.max(0, 1 - clamped / 0.32);
     ribbonBow.style.opacity = String(bowFactor);
     ribbonBow.setAttribute('transform', `translate(140, ${198 + offsetPx * 0.15}) scale(${0.55 + 0.45 * bowFactor})`);
 
-    // Progressive unlacing from top eyelets to bottom
     const setFade = (el, start, end) => {
       const f = Math.max(0, Math.min(1, 1 - (clamped - start) / (end - start)));
       el.style.opacity = String(f);
@@ -309,7 +308,6 @@
     setFade(lace3a, 0.64, 0.85);
     setFade(lace3b, 0.72, 0.90);
 
-    // Dangling vertical satin tails anchor from bottom eyelets to pulled lantern ring
     const tailOpacity = Math.min(1, clamped / 0.22);
     const knotY = 204 + offsetPx;
     const anchorY = clamped < 0.6 ? 164 : 164 + (clamped - 0.6) * 100;
@@ -321,7 +319,6 @@
     tailLeft.setAttribute('d', `M ${anchorXL} ${anchorY} Q ${anchorXL + 8} ${(anchorY + knotY) / 2} 134 ${knotY}`);
     tailRight.setAttribute('d', `M ${anchorXR} ${anchorY} Q ${anchorXR - 8} ${(anchorY + knotY) / 2} 146 ${knotY}`);
 
-    // Center gold seam shimmers after 0.65
     if (clamped > 0.62) {
       const s = Math.min(1, (clamped - 0.62) / 0.3);
       centerSeam.style.opacity = String(s);
@@ -339,7 +336,6 @@
 
     if (navigator.vibrate) navigator.vibrate([15, 35, 25]);
 
-    // Try edge-to-edge fullscreen on mobile user gesture (graceful no-op if disallowed)
     if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
       try {
         Promise.resolve(document.documentElement.requestFullscreen()).catch(() => {});
@@ -351,7 +347,6 @@
     startMusic();
     playRevealChime();
 
-    // Animate pull to 100% cleanly with fallback timer so curtains never stall
     let curtainsTriggered = false;
     const launchCurtains = () => {
       if (curtainsTriggered) return;
@@ -378,17 +373,14 @@
   }
 
   function openVelvetCurtains() {
-    // 1. Bring closed velvet curtains in briefly
     curtainOverlay.classList.add('is-active', 'is-closed');
     curtainOverlay.classList.remove('is-open');
 
     setTimeout(() => {
-      // 2. Hide cover behind closed curtains & reveal main content
       coverStage.classList.add('is-hidden');
       mainContent.classList.add('is-visible');
       body.classList.remove('locked');
 
-      // 3. Part velvet curtains smoothly outward
       requestAnimationFrame(() => {
         curtainOverlay.classList.remove('is-closed');
         curtainOverlay.classList.add('is-open');
@@ -396,7 +388,6 @@
       });
     }, 420);
 
-    // 4. Clean up curtain overlay after sweep completes
     setTimeout(() => {
       curtainOverlay.classList.remove('is-active');
     }, 2250);
@@ -483,7 +474,52 @@
   }
 
   // =========================================================
-  // 7. REAL-TIME 2027 COUNTDOWN + MIDNIGHT CELEBRATION
+  // 7. INTERACTIVE SEALED NOTES FOR KAJAL
+  // =========================================================
+  const blessingNotes = [
+    {
+      hi: 'काजल, 2027 आपको हर उस ख़ुशी से नवाज़े जिसकी आपने कभी चुपचाप उम्मीद की थी।',
+      en: '“May every quiet hope in your heart find its way to you this year.”'
+    },
+    {
+      hi: 'वक़्त चाहे कितना भी व्यस्त हो या फ़ासले कितने भी हों, आपके लिए इज़्ज़त और फ़िक्र हमेशा वैसी ही रहेगी।',
+      en: '“No matter how busy the seasons get, my respect and care for you remain unchanged.”'
+    },
+    {
+      hi: 'जब भी यह कार्ड खोलें, बस याद रखिएगा — कोई है जो बिना शोर किए आपकी सबसे ज़्यादा क़द्र करता है।',
+      en: '“Whenever you open this card, remember someone quietly wishes the very best for you.”'
+    }
+  ];
+
+  const blessingTabs = document.querySelectorAll('.blessing-tab');
+  const blessingMsgEl = document.getElementById('blessing-message');
+  const blessingHiEl = document.getElementById('blessing-hi');
+  const blessingEnEl = document.getElementById('blessing-en');
+
+  blessingTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const idx = Number(tab.dataset.note);
+      const note = blessingNotes[idx];
+      if (!note) return;
+
+      blessingTabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+
+      playPluck(587.33 + idx * 90, 1.3, 0.045);
+      blessingMsgEl.classList.add('is-switching');
+      setTimeout(() => {
+        blessingHiEl.textContent = note.hi;
+        blessingEnEl.textContent = note.en;
+        blessingMsgEl.classList.remove('is-switching');
+      }, 170);
+    });
+  });
+
+  // =========================================================
+  // 8. LIVE 2027 COUNTDOWN + SKY LANTERN WISH RELEASE
   // =========================================================
   const targetMidnight = new Date('2027-01-01T00:00:00').getTime();
   const cdDays = document.getElementById('cd-days');
@@ -517,22 +553,53 @@
     }
 
     const totalSec = Math.floor(diff / 1000);
-    const days = Math.floor(totalSec / 86400);
-    const hours = Math.floor((totalSec % 86400) / 3600);
-    const mins = Math.floor((totalSec % 3600) / 60);
-    const secs = totalSec % 60;
-
-    cdDays.textContent = pad2(days);
-    cdHours.textContent = pad2(hours);
-    cdMins.textContent = pad2(mins);
-    cdSecs.textContent = pad2(secs);
+    cdDays.textContent = pad2(Math.floor(totalSec / 86400));
+    cdHours.textContent = pad2(Math.floor((totalSec % 86400) / 3600));
+    cdMins.textContent = pad2(Math.floor((totalSec % 3600) / 60));
+    cdSecs.textContent = pad2(totalSec % 60);
   }
 
   updateCountdown();
   setInterval(updateCountdown, 1000);
 
+  const releaseLanternBtn = document.getElementById('release-lantern-btn');
+  const lanternBtnLabel = document.getElementById('lantern-btn-label');
+
+  function spawnSkyLantern() {
+    const el = document.createElement('div');
+    el.className = 'released-lantern';
+    const drift = ((Math.random() - 0.5) * 90).toFixed(0) + 'px';
+    el.style.setProperty('--drift', drift);
+    el.innerHTML = `
+      <svg viewBox="0 0 60 80" width="48" height="64" aria-hidden="true">
+        <defs>
+          <radialGradient id="sky-l-glow" cx="50%" cy="60%" r="55%">
+            <stop offset="0%" stop-color="#FFFBE4"/>
+            <stop offset="55%" stop-color="#F6CE73"/>
+            <stop offset="100%" stop-color="#C98A2C"/>
+          </radialGradient>
+        </defs>
+        <path d="M 16 14 Q 30 4 44 14 L 40 62 Q 30 66 20 62 Z" fill="url(#sky-l-glow)" stroke="#A67422" stroke-width="1.5"/>
+        <ellipse cx="30" cy="60" rx="7" ry="2.2" fill="#FFF7D4"/>
+      </svg>`;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 3700);
+  }
+
+  releaseLanternBtn.addEventListener('click', () => {
+    playRevealChime();
+    burstSparkles(34, 0.65);
+    spawnSkyLantern();
+    setTimeout(spawnSkyLantern, 280);
+    lanternBtnLabel.textContent = '2027 Wish Lit ✨';
+    showToast(`2027 Lantern Lit For ${currentRecipient}`);
+    setTimeout(() => {
+      lanternBtnLabel.textContent = 'Light Another Lantern';
+    }, 2400);
+  });
+
   // =========================================================
-  // 8. INTERACTIVE SHARE, CALENDAR KEEPSAKE & PRIVATE LINK
+  // 9. INTERACTIVE SHARE, CALENDAR KEEPSAKE & PRIVATE LINK
   // =========================================================
   const shareBtn = document.getElementById('share-btn');
   const shareBtnLabel = document.getElementById('share-btn-label');
@@ -541,11 +608,11 @@
 
   shareBtn.addEventListener('click', async () => {
     shareBtnLabel.textContent = 'Sharing...';
-    burstSparkles(28, 0.65);
+    burstSparkles(26, 0.68);
 
     const shareData = {
-      title: 'Happy New Year 2027 — For Someone Special',
-      text: 'साल बदलते हैं, वक़्त की रफ़्तार बदलती है — कुछ ख़ास लोग होते हैं जिनकी अहमियत कभी नहीं बदलती। Happy New Year 2027 ✨',
+      title: `Happy New Year 2027 — For ${currentRecipient}`,
+      text: `काजल, नया साल 2027 मुबारक हो ✨ यह ख़ास कार्ड आपके लिए है:`,
       url: window.location.href
     };
 
@@ -553,7 +620,7 @@
       if (navigator.share) {
         await navigator.share(shareData);
         shareBtnLabel.textContent = 'Shared';
-        showToast('Wishes Shared');
+        showToast('Card Shared');
       } else if (navigator.clipboard && navigator.clipboard.writeText) {
         await navigator.clipboard.writeText(`${shareData.text}\n${shareData.url}`);
         shareBtnLabel.textContent = 'Copied';
@@ -563,12 +630,12 @@
         shareBtnLabel.textContent = 'Ready';
       }
     } catch {
-      shareBtnLabel.textContent = 'Send Wishes';
+      shareBtnLabel.textContent = 'Share Card';
       return;
     }
 
     setTimeout(() => {
-      shareBtnLabel.textContent = 'Send Wishes';
+      shareBtnLabel.textContent = 'Share Card';
     }, 2200);
   });
 
@@ -577,14 +644,14 @@
     const ics = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
-      'PRODID:-//NewYear2027//SpecialWishes//EN',
+      'PRODID:-//NewYear2027//ForKajal//EN',
       'BEGIN:VEVENT',
-      'UID:ny2027-special@wishes',
+      'UID:ny2027-kajal@wishes',
       'DTSTAMP:20261231T183000Z',
       'DTSTART;VALUE=DATE:20270101',
       'DTEND;VALUE=DATE:20270102',
-      'SUMMARY:Happy New Year 2027 — Someone Special',
-      'DESCRIPTION:May 2027 bring peace, light, and endless joy.',
+      `SUMMARY:Happy New Year 2027 — For ${currentRecipient}`,
+      'DESCRIPTION:May 2027 bring peace, light, and endless smiles.',
       'END:VEVENT',
       'END:VCALENDAR'
     ].join('\r\n');
@@ -593,7 +660,7 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'Happy-New-Year-2027.ics';
+    a.download = 'Happy-New-Year-2027-Kajal.ics';
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -606,7 +673,6 @@
     }, 2200);
   });
 
-  // Discreet Local Personalizer
   const toggleCustomizerBtn = document.getElementById('toggle-customizer-btn');
   const customizerPanel = document.getElementById('customizer-panel');
   const inputTo = document.getElementById('input-to');
